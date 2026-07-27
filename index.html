@@ -473,6 +473,18 @@ h2 i{ font-style:normal; color:var(--accent); }
   color:var(--lime); text-transform:uppercase; margin:22px 0 0;
 }
 .sig{ font-family:var(--marker); font-size:clamp(1.1rem,3.2vw,1.5rem); color:rgba(255,246,249,.8); margin:24px auto 32px; max-width:34ch; }
+.usToon{ display:flex; justify-content:center; align-items:flex-end; gap:6px; margin:8px 0 4px; }
+.usToon img{
+  height:clamp(110px,22vw,160px); width:auto;
+  mix-blend-mode:screen; /* their backgrounds are pure black — let the page show through */
+}
+.usToon img:first-child{ transform:rotate(-3deg); }
+.usToon img:last-child{ transform:rotate(3deg); }
+.vow{
+  font-family:var(--marker); font-size:clamp(1.25rem,3.6vw,1.7rem);
+  color:var(--hot); text-shadow:0 0 30px rgba(255,46,136,.6);
+  margin:0 auto 32px; max-width:30ch;
+}
 .stay{
   font-family:var(--osd); font-size:clamp(15px,2.4vw,20px); letter-spacing:.24em;
   text-transform:uppercase; color:var(--amber); margin:40px 0 0;
@@ -719,8 +731,13 @@ body.scrolled .cue{ opacity:0; }
       <h2 class="theend" id="theEnd"></h2>
       <p class="rewind">please be kind, rewind</p>
       <p class="sig" id="finaleSig"></p>
+      <div class="usToon rise">
+        <img src="us/him.jpg" alt="">
+        <img src="us/her.jpg" alt="">
+      </div>
+      <p class="vow rise">I can't wait to make you my wife one day.</p>
       <button class="btn filled" id="celebrate" type="button">play it again</button>
-      <p class="stay" id="stay">▶ one more scene after this</p>
+      <p class="stay" id="stay">▶ so many memories are waiting for us to create · nhebek barcha</p>
     </div>
   </section>
 
@@ -856,6 +873,8 @@ const CONFIG = {
 /* ================================================================
    MACHINERY
    ================================================================ */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual"; // replays start from the top
+scrollTo(0, 0);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const PAINTS = ["#FF2E88","#00E5FF","#FFB627","#9BFF3D","#B14BFF","#2B6BFF","#FFF6F9"];
 
@@ -1400,6 +1419,8 @@ document.getElementById("celebrate").addEventListener("click", e => {
   sparkle(b.left + b.width / 2, b.top, 40);
   setTimeout(() => sparkle(innerWidth * .2, innerHeight * .6, 22), 200);
   setTimeout(() => sparkle(innerWidth * .8, innerHeight * .6, 22), 400);
+  /* rewind the tape and play it from the colour bars */
+  setTimeout(() => location.reload(), 1100);
 });
 
 /* ---------- tape counter + timestamp ---------- */
